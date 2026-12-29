@@ -1889,11 +1889,11 @@ class DemoDataService
     private function applyDemoUserState(User $user, array $account, DateTimeImmutable $today): void
     {
         $state = $account['state'] ?? 'normal';
+        $user->setNeedPasswordChange($state === 'mustChangePassword');
         if ($state !== 'neverSignedIn') {
             $daysAgo = (int) ($account['lastSignInDaysAgo'] ?? 1);
             $user->setLastLogin($today->modify("-{$daysAgo} days")->setTime(9, 30)->format('Y-m-d H:i:s'))
-                ->setLoginCount(20 + $daysAgo)
-                ->setNeedPasswordChange($state === 'mustChangePassword');
+                ->setLoginCount(20 + $daysAgo);
         }
         if ($state === 'twoFactorRequired') {
             $user->setTwoFactorAuthRequired(true);

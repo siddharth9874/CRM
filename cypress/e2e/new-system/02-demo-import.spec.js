@@ -875,6 +875,7 @@ describe('02 - Demo Data Import', () => {
             accountRow('donna.jackson').find('td:nth-child(6)').should('contain.text', '—');
             accountRow('cynthia.thompson').find('td:nth-child(6)').should('contain.text', 'Must change password');
             accountRow('kevin.thomas').find('td:nth-child(4)').should('contain.text', 'Never');
+            accountRow('kevin.thomas').find('td:nth-child(6)').should('contain.text', '—').and('not.contain.text', 'Must change password');
             accountRow('laura.lee').find('td:nth-child(6)').should('contain.text', 'Locked');
             accountRow('matthew.johnson').find('td:nth-child(4)').invoke('text').should('not.contain', 'Never');
         });
